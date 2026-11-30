@@ -4,9 +4,9 @@ Event & ticket booking backend: organizers create events, attendees book tickets
 
 | | |
 |---|---|
-| **Live URL** | `https://YOUR-APP.vercel.app` |
+| **Live URL** | `https://eventhive-eta.vercel.app` |
 | **GitHub** | https://github.com/naeemislamofficiall-dev/eventhive |
-| **Interview video** | `https://drive.google.com/...` |
+| **Interview video** | `https://drive.google.com/file/d/1hVBM6IBMWQ7vcu3y6vuyE4smYxXCmxip/view?usp=sharing` |
 
 ## Tech stack
 Node.js 22 · TypeScript (strict) · Express 5 · PostgreSQL (native `pg` Pool, raw parameterized SQL, no ORM) · bcrypt (10 rounds) · jsonwebtoken · Zod
