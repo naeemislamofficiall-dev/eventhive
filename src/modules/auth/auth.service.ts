@@ -6,8 +6,7 @@ import { AppError } from "../../utils/AppError.js";
 import type { LoginInput, SignupInput } from "./auth.schema.js";
 import * as repo from "./auth.repository.js";
 
-const SALT_ROUNDS = 10; // spec: between 8 and 12
-// Used to keep login timing similar whether or not the email exists.
+const SALT_ROUNDS = 10; 
 const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", SALT_ROUNDS);
 
 export async function signup(input: SignupInput) {
@@ -18,7 +17,7 @@ export async function signup(input: SignupInput) {
   try {
     return await repo.createUser(input.name, input.email, hash, input.role ?? "attendee");
   } catch (err) {
-    // two simultaneous signups with the same email: unique constraint violation
+    
     if ((err as { code?: string }).code === "23505") throw new AppError(409, "Email already registered");
     throw err;
   }

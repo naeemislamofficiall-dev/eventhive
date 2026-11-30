@@ -34,7 +34,6 @@ export async function create(organizerId: number, input: CreateEventInput): Prom
   return rows[0]!;
 }
 
-/** Escape LIKE wildcards so user input is matched literally. */
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, "\\$&");
 }
@@ -88,7 +87,6 @@ export async function findById(id: number): Promise<EventRow | undefined> {
   return rows[0];
 }
 
-/** Row-locking read, must be called inside a transaction. */
 export async function findByIdForUpdate(client: PoolClient, id: number): Promise<EventRow | undefined> {
   const { rows } = await client.query<EventRow>(`SELECT ${COLUMNS} FROM events WHERE id = $1 FOR UPDATE`, [id]);
   return rows[0];
@@ -104,7 +102,6 @@ export async function sumConfirmedTickets(client: PoolClient, eventId: number): 
 
 const UPDATABLE = ["title", "description", "category", "date", "location", "total_seats", "price"] as const;
 
-/** Builds the SET clause dynamically from the provided fields; every value stays parameterized. */
 export async function update(
   client: PoolClient,
   id: number,
@@ -118,7 +115,7 @@ export async function update(
     const value = input[key];
     if (value !== undefined) {
       values.push(value);
-      sets.push(`${key} = $${values.length}`); // column names come from the fixed whitelist above
+      sets.push(`${key} = $${values.length}`); 
     }
   }
   if (newAvailableSeats !== undefined) {

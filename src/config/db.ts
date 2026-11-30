@@ -12,12 +12,11 @@ export const pool = new Pool({
 
 let schemaReady: Promise<void> | null = null;
 
-/** Creates tables/constraints if missing. Runs once per process (safe for serverless cold starts). */
 export function ensureSchema(): Promise<void> {
   if (!schemaReady) {
     schemaReady = pool.query(SCHEMA_SQL).then(() => undefined);
     schemaReady.catch(() => {
-      schemaReady = null; // retry on next request if it failed
+      schemaReady = null; 
     });
   }
   return schemaReady;

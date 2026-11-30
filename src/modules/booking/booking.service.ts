@@ -6,7 +6,7 @@ import * as repo from "./booking.repository.js";
 
 export function bookTickets(userId: number, input: CreateBookingInput) {
   return withTransaction(async (client) => {
-    // Row lock on the event serializes concurrent bookings => no overselling.
+
     const event = await eventRepo.findByIdForUpdate(client, input.event_id);
     if (!event) throw new AppError(404, "Event not found");
 
@@ -36,7 +36,6 @@ export async function cancelBooking(bookingId: number, userId: number) {
   if (preview.attendee_id !== userId) throw new AppError(403, "You can only cancel your own bookings");
 
   return withTransaction(async (client) => {
-    // Same lock order as booking (event first, then booking) to avoid deadlocks.
     const event = await eventRepo.findByIdForUpdate(client, preview.event_id);
     const booking = await repo.findByIdForUpdate(client, bookingId);
     if (!event || !booking) throw new AppError(404, "Booking not found");

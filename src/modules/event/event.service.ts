@@ -17,7 +17,6 @@ export async function getEvent(id: number) {
   return event;
 }
 
-/** 404 if missing, 403 if the caller is not the organizer who owns it. */
 export async function assertOwnedBy(id: number, userId: number) {
   const event = await repo.findById(id);
   if (!event) throw new AppError(404, "Event not found");

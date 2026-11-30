@@ -6,7 +6,7 @@ import * as service from "./event.service.js";
 
 export async function create(req: Request, res: Response): Promise<void> {
   const input = parse(createEventSchema, req.body ?? {});
-  const event = await service.createEvent(req.user!.id, input); // organizer_id always from the JWT
+  const event = await service.createEvent(req.user!.id, input); 
   sendSuccess(res, 201, "Event created successfully", event);
 }
 
@@ -23,7 +23,7 @@ export async function getOne(req: Request, res: Response): Promise<void> {
 
 export async function update(req: Request, res: Response): Promise<void> {
   const id = parseId(req.params.id);
-  await service.assertOwnedBy(id, req.user!.id); // 404 first, then 403, then body validation
+  await service.assertOwnedBy(id, req.user!.id); 
   const input = parse(updateEventSchema, req.body ?? {});
   const event = await service.updateEvent(id, req.user!.id, input);
   sendSuccess(res, 200, "Event updated successfully", event);

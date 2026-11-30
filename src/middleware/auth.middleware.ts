@@ -5,7 +5,6 @@ import { AppError } from "../utils/AppError.js";
 
 export type Role = "attendee" | "organizer";
 
-/** Accepts both `Authorization: Bearer <token>` and `Authorization: <token>`. */
 function extractToken(header: string | undefined): string | null {
   if (!header) return null;
   const trimmed = header.trim();

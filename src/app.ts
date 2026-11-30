@@ -14,7 +14,6 @@ app.get("/", (_req, res) => {
   res.json({ success: true, message: "EventHive API is running", data: null });
 });
 
-// Make sure tables exist before any /api request (once per process).
 app.use("/api", async (_req, _res, next) => {
   await ensureSchema();
   next();

@@ -1,7 +1,7 @@
 import type { PoolClient } from "pg";
 import { pool } from "../config/db.js";
 
-/** Runs fn inside BEGIN/COMMIT on one pooled client; rolls back on any error. */
+
 export async function withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   try {

@@ -1,4 +1,3 @@
-// Applied automatically (idempotent) so the app works on a fresh database. Same SQL as /schema.sql
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS users (
   id          SERIAL PRIMARY KEY,
