@@ -1,4 +1,4 @@
-# 🎉 EventHive API
+# EventHive
 
 Event & ticket booking backend: organizers create events, attendees book tickets against a seat-count inventory.
 
