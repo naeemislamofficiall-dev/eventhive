@@ -4,9 +4,9 @@ Event & ticket booking backend: organizers create events, attendees book tickets
 
 | | |
 |---|---|
-| **Live URL** | `https://eventhive-eta.vercel.app` |
-| **GitHub** | https://github.com/naeemislamofficiall-dev/eventhive |
-| **Interview video** | `https://drive.google.com/file/d/1hVBM6IBMWQ7vcu3y6vuyE4smYxXCmxip/view?usp=sharing` |
+| **Live URL** | [https://eventhive-eta.vercel.app](https://eventhive-eta.vercel.app) |
+| **GitHub** | [https://github.com/naeemislamofficiall-dev/eventhive](https://github.com/naeemislamofficiall-dev/eventhive) |
+| **Interview video** | [Watch the interview video](https://drive.google.com/file/d/1hVBM6IBMWQ7vcu3y6vuyE4smYxXCmxip/view?usp=sharing) |
 
 ## Tech stack
 Node.js 22 · TypeScript (strict) · Express 5 · PostgreSQL (native `pg` Pool, raw parameterized SQL, no ORM) · bcrypt (10 rounds) · jsonwebtoken · Zod
@@ -56,6 +56,8 @@ PORT=5000
 
 ## Deployment
 Backend on Vercel, PostgreSQL on NeonDB. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN` in Vercel environment variables. Build: `npm run build` (tsup, output `dist/server.js`).
+
+Live API base URL: [https://eventhive-eta.vercel.app/api/v1](https://eventhive-eta.vercel.app/api/v1)
 
 ## Authentication
 Protected routes accept `Authorization: Bearer <token>` or `Authorization: <token>`. JWT payload: `{ id, role }`. Missing/invalid/expired token → 401, wrong role → 403.
@@ -120,4 +122,4 @@ Own bookings only, newest first, each with nested `event: { id, title, date, loc
 404 not found, 403 not yours, 409 already cancelled, 400 event already started. Seats are returned to the event.
 
 ## Interview video
-Link: `https://drive.google.com/...`
+[Watch the interview video](https://drive.google.com/file/d/1hVBM6IBMWQ7vcu3y6vuyE4smYxXCmxip/view?usp=sharing)
